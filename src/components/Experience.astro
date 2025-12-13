@@ -1,0 +1,80 @@
+---
+import { EXPERIENCE, AWARDS } from '../data/profile';
+---
+
+<section id="experience" class="py-12 max-w-4xl mx-auto px-6 scroll-mt-24">
+    <div class="grid md:grid-cols-2 gap-12">
+        
+        <!-- 左侧：工作/教育经历 (Experience) -->
+        <div>
+            <div class="flex items-center gap-4 mb-8">
+                <h2 class="text-3xl font-bold text-ink">Experience</h2>
+                <div class="h-1 flex-1 bg-stone-200 rounded-full"></div>
+            </div>
+
+            <div class="relative border-l-2 border-stone-200 ml-3 space-y-10 py-2">
+                {EXPERIENCE.map((item) => (
+                    <div class="relative pl-8 group">
+                        <!-- 时间轴圆点 -->
+                        <div class={`absolute -left-[9px] top-1.5 w-4 h-4 rounded-full border-2 bg-white transition-all duration-300 ${item.current ? 'border-primary shadow-[0_0_0_4px_rgba(99,102,241,0.1)]' : 'border-stone-300 group-hover:border-primary'}`}></div>
+                        
+                        <!-- 机构与时间 -->
+                        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-1">
+                            <h3 class={`text-lg font-bold transition-colors ${item.current ? 'text-primary' : 'text-ink group-hover:text-primary'}`}>
+                                {item.org}
+                            </h3>
+                            <span class="text-xs font-bold mono text-sub bg-stone-100 px-2 py-0.5 rounded-md whitespace-nowrap">
+                                {item.date}
+                            </span>
+                        </div>
+                        
+                        <!-- 职位 -->
+                        <div class="text-sm font-bold text-ink/80 mb-1">{item.role}</div>
+                        
+                        {item.desc && (
+                            <p class="text-sm text-sub leading-relaxed opacity-80">
+                                {item.desc}
+                            </p>
+                        )}
+                    </div>
+                ))}
+            </div>
+        </div>
+
+        <!-- 右侧：获奖情况 (Awards) -->
+        <div>
+            <div class="flex items-center gap-4 mb-8">
+                <h2 class="text-3xl font-bold text-ink">Awards</h2>
+                <div class="h-1 flex-1 bg-stone-200 rounded-full"></div>
+            </div>
+
+            {/* 这里的 ml-3 为了和左边的时间轴对齐视觉重心 */}
+            <div class="space-y-4 ml-1">
+                {AWARDS.map((item) => (
+                    <div class="group flex items-baseline gap-4 hover:-translate-x-1 transition-transform duration-300">
+                        <!-- 年份：使用等宽字体，颜色稍淡 -->
+                        <div class="w-12 flex-shrink-0 text-right">
+                            <span class="text-xs font-bold mono text-sub/60 group-hover:text-primary transition-colors">
+                                {item.year}
+                            </span>
+                        </div>
+                        
+                        <!-- 装饰点：连接年份和内容的视觉元素 -->
+                        <div class="w-1.5 h-1.5 rounded-full bg-stone-300 group-hover:bg-accent transition-colors mt-1.5 flex-shrink-0"></div>
+
+                        <!-- 奖项详情 -->
+                        <div class="flex-1 pb-4 border-b border-stone-100 group-last:border-0">
+                            <h3 class="text-base font-bold text-ink group-hover:text-primary transition-colors">
+                                {item.name}
+                            </h3>
+                            <p class="text-sm text-sub mt-0.5">
+                                {item.award}
+                            </p>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </div>
+
+    </div>
+</section>

@@ -1,0 +1,19 @@
+---
+import { SITE } from '../data/profile';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="text-center py-12 text-sub text-sm border-t border-stone-100 mt-16 bg-white/50 backdrop-blur-sm">
+    <div class="flex flex-col items-center gap-2">
+        <p class="font-semibold">
+            &copy; {currentYear} Zhilin Wang. All rights reserved.
+        </p>
+        <p class="text-xs opacity-80">
+            Theme designed & coded by 
+            <span class="font-bold text-ink border-b-2 border-primary/20 hover:border-primary transition-colors cursor-default">
+                Zhilin Wang
+            </span>.
+        </p>
+    </div>
+</footer>

@@ -1,0 +1,44 @@
+---
+import { HONORS } from '../data/profile';
+---
+
+<section id="honors" class="py-12 max-w-4xl mx-auto px-6 scroll-mt-24">
+    <!-- 标题栏 -->
+    <div class="flex items-center gap-4 mb-10">
+        <h2 class="text-3xl font-bold text-ink">Honors</h2>
+        <div class="h-1 flex-1 bg-stone-200 rounded-full"></div>
+    </div>
+
+    <!-- 列表内容 -->
+    <div class="space-y-0 pl-2">
+        {HONORS.map((item, index) => (
+            <div class="flex gap-6 group min-h-[80px]">
+                <!-- 左侧：时间轴视觉部分 -->
+                <div class="flex flex-col items-center">
+                    <!-- 圆点：根据 highlight 属性变换颜色 -->
+                    <div class={`w-3 h-3 rounded-full mt-2 ring-4 ring-white shadow-sm group-hover:scale-125 transition duration-300 ${
+                        item.highlight ? 'bg-accent' : 'bg-primary'
+                    }`}></div>
+                    
+                    <!-- 连接线：如果是最后一项，就不显示线条 -->
+                    {index !== HONORS.length - 1 && (
+                        <div class="w-0.5 flex-1 bg-stone-200 my-1 rounded-full group-hover:bg-stone-300 transition"></div>
+                    )}
+                </div>
+
+                <!-- 右侧：文字部分 -->
+                <div class="pb-8">
+                    <span class="mono text-xs font-bold text-sub bg-stone-100 px-2 py-1 rounded mb-2 inline-block border border-stone-200">
+                        {item.year}
+                    </span>
+                    <h4 class={`text-lg font-bold text-ink transition ${
+                        item.highlight ? 'group-hover:text-accent' : 'group-hover:text-primary'
+                    }`}>
+                        {item.title}
+                    </h4>
+                    <p class="text-sm text-sub mt-1">{item.description}</p>
+                </div>
+            </div>
+        ))}
+    </div>
+</section>

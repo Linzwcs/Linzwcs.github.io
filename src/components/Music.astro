@@ -1,0 +1,176 @@
+---
+import { VIDEOS } from '../data/profile';
+
+// --- 视频处理工具函数 ---
+function parseVideo(url, customCover) {
+    let embedUrl = "";
+    let coverUrl = customCover;
+    let isYoutube = false;
+
+    // 1. 处理 YouTube
+    if (url.includes('youtube.com') || url.includes('youtu.be')) {
+        isYoutube = true;
+        const videoId = url.split('v=')[1]?.split('&')[0] || url.split('/').pop();
+        // 纯净播放链接
+        embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`; 
+        // 自动获取高清封面
+        if (!coverUrl) coverUrl = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
+    } 
+    // 2. 处理 Bilibili
+    else if (url.includes('bilibili.com')) {
+        // 提取 BVID (如 BV1xx411c7mD)
+        const bvidMatch = url.match(/(BV\w+)/);
+        const bvid = bvidMatch ? bvidMatch[1] : "";
+        // 纯净播放链接: high_quality=1 (高清), danmaku=0 (关弹幕)
+        embedUrl = `https://player.bilibili.com/player.html?bvid=${bvid}&high_quality=1&danmaku=0&autoplay=1`;
+    }
+
+    return { embedUrl, coverUrl, isYoutube };
+}
+---
+
+<section id="music" class="py-12 max-w-4xl mx-auto px-6 mb-20 scroll-mt-24">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-4">
+        <div>
+            <h2 class="text-3xl font-bold text-ink">Life & Music</h2>
+            <p class="text-sub mt-2 text-sm font-medium leading-relaxed">When not training models, I'm usually playing the piano.</p>
+        </div>
+        <a href="https://space.bilibili.com/37424507" target="_blank" class="mono text-xs text-accent font-bold border-b border-accent/30 pb-1 hover:border-accent transition group">
+            Visit Channel <i class="fas fa-arrow-right ml-1 transform group-hover:translate-x-1 transition"></i>
+        </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {VIDEOS.map(video => {
+            const { embedUrl, coverUrl, isYoutube } = parseVideo(video.url, video.cover);
+            
+            return (
+                <div class="bg-white p-3 rounded-3xl shadow-sm border border-stone-100 hover:shadow-soft transition group flex flex-col h-full">
+                    
+                    {/* 1. 封面区域 (点击触发弹窗) */}
+                    <div 
+                        data-embed={embedUrl} 
+                        class="video-trigger relative aspect-video rounded-2xl overflow-hidden bg-stone-200 mb-3 cursor-pointer"
+                    >
+                        {coverUrl ? (
+                            // 有封面图：显示图片
+                            <img src={coverUrl} alt={video.title} class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy"  referrerpolicy="no-referrer" />
+                        ) : (
+                            // 无封面图：显示优雅的渐变占位
+                            <div class="w-full h-full bg-gradient-to-br from-indigo-50 to-rose-50 flex items-center justify-center">
+                                <i class="fas fa-music text-4xl text-stone-300"></i>
+                            </div>
+                        )}
+
+                        {/* 播放按钮遮罩 */}
+                        <div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 flex items-center justify-center transition-all duration-300">
+                            <div class="w-12 h-12 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-lg scale-90 group-hover:scale-100 group-hover:bg-white transition-all text-ink">
+                                <i class="fas fa-play ml-1 text-sm"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* 2. 信息区域 */}
+                    <div class="px-2 pb-1 flex flex-col flex-1">
+                        <h4 class="font-bold text-lg text-ink line-clamp-1 mb-2" title={video.title}>{video.title}</h4>
+                        
+                        <div class="mt-auto flex justify-between items-center border-t border-stone-50 pt-3">
+                            <span class="text-xs text-sub mono bg-stone-100 px-2 py-0.5 rounded-md">{video.type}</span>
+                            
+                            {/* 3. 独立跳转链接 */}
+                            <a href={video.url} target="_blank" class="text-xs font-bold text-sub hover:text-primary flex items-center gap-1 transition-colors" title={`Watch on ${video.platform}`}>
+                                <span>{video.platform}</span>
+                                <i class="fas fa-external-link-alt text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            )
+        })}
+    </div>
+</section>
+
+{/* --- 视频播放弹窗 --- */}
+<div id="video-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-ink/80 hidden backdrop-blur-sm opacity-0 transition-opacity duration-300" aria-hidden="true">
+    <div class="relative w-full max-w-4xl px-4 animate-scale-in">
+        <!-- 关闭按钮 -->
+        <button id="close-modal" class="absolute -top-10 right-4 md:-right-2 text-white/80 hover:text-white transition text-sm font-bold flex items-center gap-2 outline-none">
+            Close <i class="fas fa-times text-lg"></i>
+        </button>
+        
+        <!-- 播放器容器 -->
+        <div class="aspect-video bg-black rounded-2xl shadow-2xl overflow-hidden ring-1 ring-white/10">
+            <iframe 
+                id="video-frame" 
+                class="w-full h-full" 
+                src="" 
+                title="Video player"
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</div>
+
+<script>
+    const modal = document.getElementById('video-modal');
+    const iframe = document.getElementById('video-frame') as HTMLIFrameElement;
+    const closeBtn = document.getElementById('close-modal');
+    const triggers = document.querySelectorAll('.video-trigger');
+
+    function openVideo(url) {
+        if(!modal || !iframe) return;
+        iframe.src = url; // 此时传入的已经是处理好的 embedUrl
+        modal.classList.remove('hidden');
+        // 强制重绘后添加 opacity，实现淡入效果
+        requestAnimationFrame(() => {
+            modal.classList.remove('opacity-0');
+        });
+        document.body.style.overflow = 'hidden'; // 禁止背景滚动
+    }
+
+    function closeVideo() {
+        if(!modal || !iframe) return;
+        modal.classList.add('opacity-0');
+        setTimeout(() => {
+            modal.classList.add('hidden');
+            iframe.src = ''; // 清空 src 停止播放
+            document.body.style.overflow = ''; // 恢复滚动
+        }, 300);
+    }
+
+    // 绑定点击事件
+    triggers.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const embedUrl = btn.getAttribute('data-embed');
+            if(embedUrl) openVideo(embedUrl);
+        });
+    });
+
+    closeBtn?.addEventListener('click', closeVideo);
+    
+    // 点击背景关闭
+    modal?.addEventListener('click', (e) => {
+        if (e.target === modal) closeVideo();
+    });
+
+    // ESC 键关闭
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal?.classList.contains('hidden')) {
+            closeVideo();
+        }
+    });
+</script>
+
+<style>
+    /* 简单的弹窗进入动画 */
+    @keyframes scaleIn {
+        from { transform: scale(0.95); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+    .animate-scale-in {
+        animation: scaleIn 0.3s ease-out forwards;
+    }
+</style>

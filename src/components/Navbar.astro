@@ -1,0 +1,120 @@
+<!-- 最终优化版导航栏 -->
+<nav class="md:fixed md:top-6 md:left-0 md:right-0 md:z-50 md:flex md:justify-center md:px-4">
+
+    <!-- 移动端：右上角固定的汉堡按钮 -->
+    <button id="menu-toggle" class="md:hidden fixed top-4 right-4 z-50 w-12 h-12 bg-white/80 backdrop-blur-xl shadow-lg rounded-full flex items-center justify-center text-stone-600 hover:text-primary transition-colors">
+        <i id="icon-menu" class="fas fa-bars text-lg"></i>
+    </button>
+    
+    <!-- 
+      主菜单面板
+      关键修复: 移除了全局的 overflow-hidden, 改为仅在桌面端 md:overflow-hidden
+    -->
+    <div 
+        id="nav-panel" 
+        class="
+            /* --- 移动端样式 (无 overflow-hidden, 性能更好) --- */
+            fixed top-0 right-0 h-full w-72 max-w-[80vw] bg-white/80 shadow-2xl 
+            transition-transform duration-300 ease-in-out transform translate-x-full z-40
+            will-change-transform
+            
+            /* --- 桌面端样式 (按需添加 overflow-hidden) --- */
+            md:relative md:transform-none md:transition-all md:duration-300 md:top-auto md:right-auto md:h-auto md:w-fit
+            md:bg-white/95 md:backdrop-blur-xl md:border md:border-stone-200 md:shadow-lg md:rounded-full md:overflow-hidden
+            md:will-change-auto
+        "
+    >
+        <div class="flex flex-col h-full md:flex-row md:h-auto">
+            
+            <!-- 移动端头部 -->
+            <div class="flex items-center justify-between px-6 py-4 border-b border-stone-200 md:hidden">
+                <span class="font-bold text-ink text-lg">Menu</span>
+                <button id="menu-close" class="text-stone-500 hover:text-primary p-2 -mr-2">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+
+            <!-- 链接列表 -->
+            <div id="nav-links" class="flex flex-col gap-2 p-4 md:flex-row md:items-center md:gap-5 md:p-0 md:px-6 md:py-3 text-sm font-bold text-ink">
+                <a href="#home" class="nav-item py-3 px-4 hover:bg-stone-100 hover:text-primary rounded-lg transition flex items-center md:py-0 md:px-0 md:hover:bg-transparent">
+                    <span class="w-8 text-center mr-3 text-stone-400"><i class="fas fa-home"></i></span>
+                    Home
+                </a>
+                <a href="#code" class="nav-item py-3 px-4 hover:bg-stone-100 hover:text-primary rounded-lg transition flex items-center md:py-0 md:px-0 md:hover:bg-transparent">
+                    <span class="w-8 text-center mr-3 text-stone-400"><i class="fas fa-code"></i></span>
+                    Code
+                </a>
+                <a href="#research" class="nav-item py-3 px-4 hover:bg-stone-100 hover:text-primary rounded-lg transition flex items-center md:py-0 md:px-0 md:hover:bg-transparent">
+                    <span class="w-8 text-center mr-3 text-stone-400"><i class="fas fa-microscope"></i></span>
+                    Research
+                </a>
+                <a href="#experience" class="nav-item py-3 px-4 hover:bg-stone-100 hover:text-primary rounded-lg transition flex items-center md:py-0 md:px-0 md:hover:bg-transparent">
+                    <span class="w-8 text-center mr-3 text-stone-400"><i class="fas fa-award"></i></span>
+                    Experience & Awards
+                </a>
+                <div class="h-px bg-stone-200 my-2 md:hidden"></div>
+                <a href="#music" class="nav-item py-3 px-4 text-accent hover:bg-accent/10 rounded-lg transition flex items-center
+                                       md:py-1 md:px-3 md:ml-2 md:bg-accent/10 md:rounded-full md:hover:bg-accent md:hover:text-white">
+                     <span class="w-8 text-center mr-3 text-accent/80"><i class="fas fa-coffee"></i></span>
+                     <span>Life & Music</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 菜单展开时的背景遮罩 -->
+    <div id="menu-overlay" class="fixed inset-0 bg-black/40 z-30 hidden md:hidden"></div>
+</nav>
+
+<script>
+    // 获取所需元素
+    const menuToggle = document.getElementById('menu-toggle');
+    const menuClose = document.getElementById('menu-close');
+    const navPanel = document.getElementById('nav-panel');
+    const menuOverlay = document.getElementById('menu-overlay');
+    const navItems = document.querySelectorAll('.nav-item');
+    const animationDuration = 300; // 动画时长 (毫秒)，与 CSS 中的 duration-300 保持一致
+
+    function openMenu() {
+        navPanel.classList.remove('translate-x-full');
+        menuOverlay.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+
+        // 动画开始后，再添加模糊效果，避免在动画过程中计算模糊
+        setTimeout(() => {
+            navPanel.classList.add('backdrop-blur-xl');
+        }, animationDuration);
+    }
+    
+    function closeMenu() {
+        // 先立刻移除模糊效果，让滑出动画更流畅
+        navPanel.classList.remove('backdrop-blur-xl');
+        
+        navPanel.classList.add('translate-x-full');
+        menuOverlay.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+    }
+
+    // --- 绑定事件监听器 ---
+
+    if (menuToggle) {
+        menuToggle.addEventListener('click', openMenu);
+    }
+    
+    if (menuClose) {
+        menuClose.addEventListener('click', closeMenu);
+    }
+
+    if (menuOverlay) {
+        menuOverlay.addEventListener('click', closeMenu);
+    }
+
+    navItems.forEach(item => {
+        item.addEventListener('click', () => {
+            // 检查菜单是否为展开状态
+            if (!navPanel.classList.contains('translate-x-full')) {
+                closeMenu();
+            }
+        });
+    });
+</script>
