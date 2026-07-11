@@ -4,20 +4,40 @@ export default {
     theme: {
       extend: {
         colors: {
-          paper: '#faf9f6',
-          surface: '#ffffff',
-          ink: '#44403c',
-          sub: '#78716c',
-          primary: '#6366f1',
-          accent: '#f43f5e',
+          paper: '#f4f7f9',
+          surface: '#fbfcfd',
+          ink: '#18242e',
+          sub: '#5e6b76',
+          primary: '#315f7a',
+          accent: '#6f8490',
+          line: '#d8e1e7',
         },
         fontFamily: {
-          sans: ['Nunito', 'sans-serif'],
-          mono: ['Space Mono', 'monospace'],
+          sans: [
+            '"Inter Variable"',
+            'ui-sans-serif',
+            'system-ui',
+            '-apple-system',
+            'BlinkMacSystemFont',
+            '"Segoe UI"',
+            'sans-serif',
+          ],
+          serif: [
+            '"Source Serif 4 Variable"',
+            '"Iowan Old Style"',
+            '"Palatino Linotype"',
+            'Palatino',
+            'Georgia',
+            'serif',
+          ],
+          mono: [
+            '"IBM Plex Mono"',
+            '"SFMono-Regular"',
+            'Consolas',
+            '"Liberation Mono"',
+            'monospace',
+          ],
         },
-        boxShadow: {
-          'soft': '0 4px 20px -2px rgba(99, 102, 241, 0.1)',
-        }
       }
     },
     plugins: [],

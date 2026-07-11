@@ -1,138 +1,68 @@
 ---
-import { SITE, NEWS } from '../data/profile';
+import { render, type CollectionEntry } from 'astro:content';
+
+interface Props {
+    profile: CollectionEntry<'profile'>;
+}
+
+const { profile } = Astro.props;
+const { Content } = await render(profile);
+const { name, role, institution, avatar, email, scholar, github, cv } = profile.data;
+
+const profiles = [
+    { label: 'Email', href: email ? `mailto:${email}` : undefined, external: false },
+    { label: 'Google Scholar', href: scholar, external: true },
+    { label: 'GitHub', href: github, external: true },
+    { label: 'CV', href: cv, external: true },
+].filter((item): item is { label: string; href: string; external: boolean } => Boolean(item.href));
 ---
 
-<section id="home" class="pt-40 pb-0 max-w-4xl  mx-auto px-6">
-    <!-- 主体内容：自我介绍 + 头像 -->
-    <!-- 修改点：添加 items-center md:items-start -->
-    <div class="flex flex-col-reverse md:flex-row items-center md:items-start gap-12 mb-24">
-        
-        <!-- 左侧：文字信息 -->
-        <div class="flex-1 text-center md:text-left">
-            <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight mb-4 text-ink">
-                {SITE.name}<span class="text-primary">.</span>
-            </h1>
-            
-            <!-- 打字机动画 -->
-            <div class="text-xl text-sub mb-6 font-semibold h-8 flex items-center justify-center md:justify-start">
-                <span>I </span>
-                <span 
-                    id="typewriter" 
-                    class="ml-2 text-ink border-b-2 border-primary/20"
-                    data-phrases={JSON.stringify(SITE.typewriter)}
-                ></span>
-                <span class="animate-[blink_1s_step-end_infinite] border-r-4 border-accent ml-1 h-6"></span>
-            </div>
-            
-            <!-- 身份与兴趣标签 -->
-            <p class="text-ink mb-6 leading-relaxed max-w-lg mx-auto md:mx-0 font-medium text-lg">
-                {SITE.author.role} at <span class="font-bold">{SITE.author.institution}</span>. <br>
-                {SITE.author.intro_action} 
-                {SITE.author.interests.map((interest, index) => (
-                    <>
-                        <span class="bg-stone-200 px-2 py-0.5 rounded-lg mono text-xs align-middle">{interest}</span>
-                        {index < SITE.author.interests.length - 1 && (
-                             index === SITE.author.interests.length - 2 ? ", and " : ", "
-                        )}
-                    </>
-                ))}.
+<section id="home" class="mx-auto max-w-4xl scroll-mt-20 px-6 pb-10 pt-12 sm:pb-14 sm:pt-20">
+    <div class="grid items-start gap-10 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-14">
+        <div>
+            <p class="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-primary">
+                {role} <span class="text-sub">at {institution}</span>
             </p>
 
-            <!-- 详细自我介绍渲染 (Bio) -->
-            {SITE.author.bio && (
-                <div class="mb-8 space-y-4 text-stone-600 max-w-lg mx-auto md:mx-0 text-sm leading-7 text-justify md:text-left">
-                    {SITE.author.bio.map(paragraph => (
-                        <p set:html={paragraph}></p>
-                    ))}
-                </div>
-            )}
+            <h1 class="mb-6 font-serif text-5xl font-semibold leading-none tracking-tight text-ink sm:text-6xl">
+                {name}
+            </h1>
 
-            <!-- 社交图标 -->
-            <div class="flex gap-6 justify-center md:justify-start text-2xl text-stone-400 mb-10">
-                {SITE.social.github && (
-                    <a href={SITE.social.github} target="_blank" aria-label="Github" class="hover:text-ink hover:-translate-y-1 transition transform"><i class="fab fa-github"></i></a>
-                )}
-                {SITE.social.scholar && (
-                    <a href={SITE.social.scholar} target="_blank" aria-label="Scholar" class="hover:text-ink hover:-translate-y-1 transition transform"><i class="fas fa-graduation-cap"></i></a>
-                )}
-                {SITE.social.twitter && (
-                    <a href={SITE.social.twitter} target="_blank" aria-label="Twitter" class="hover:text-ink hover:-translate-y-1 transition transform"><i class="fab fa-twitter"></i></a>
-                )}
-                 {SITE.email && (
-                    <a href={`mailto:${SITE.email}`} aria-label="Email" class="hover:text-ink hover:-translate-y-1 transition transform"><i class="fas fa-envelope"></i></a>
-                )}
+            <div class="max-w-2xl space-y-3 text-base leading-7 text-sub [&_a]:font-medium [&_a]:text-primary [&_a]:underline [&_a]:decoration-primary/30 [&_a]:underline-offset-4 [&_b]:font-semibold [&_b]:text-ink [&_p+p]:mt-3 [&_strong]:font-semibold [&_strong]:text-ink">
+                <Content />
             </div>
 
-            <!-- News -->
-            {NEWS && NEWS.length > 0 && (
-                <div class="text-left bg-white p-5 rounded-2xl border border-stone-200 shadow-sm w-full md:w-fit mx-auto md:mx-0 relative overflow-hidden">
-                    <div class="absolute top-0 left-0 w-1 h-full bg-accent"></div>
-                    <h3 class="text-xs font-bold text-sub uppercase tracking-wider mb-3 flex items-center">
-                        <i class="fas fa-bullhorn text-accent mr-2"></i> Latest News
-                    </h3>
-                    <ul class="space-y-2 text-sm">
-                        {NEWS.map(news => (
-                            <li class="flex gap-3 items-baseline">
-                                <span class={`mono text-xs font-bold flex-shrink-0 ${news.highlight ? 'text-primary' : 'text-sub'}`}>{news.date}</span>
-                                <span class="text-ink leading-snug" set:html={news.content}></span>
+            {profiles.length > 0 && (
+                <nav class="mt-8" aria-label="Contact and academic profiles">
+                    <ul class="flex flex-wrap items-center gap-x-6 gap-y-3">
+                        {profiles.map((item) => (
+                            <li>
+                                <a
+                                    href={item.href}
+                                    target={item.external ? '_blank' : undefined}
+                                    rel={item.external ? 'noreferrer' : undefined}
+                                    class="border-b border-primary/40 pb-0.5 text-sm font-semibold text-ink transition-colors hover:border-primary hover:text-primary focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                                >
+                                    {item.label}
+                                    {item.external && <span class="sr-only"> (opens in a new tab)</span>}
+                                </a>
                             </li>
                         ))}
                     </ul>
-                </div>
+                </nav>
             )}
         </div>
-        
-        <!-- 右侧：头像 -->
-        <div class="relative w-48 h-48 md:w-64 md:h-64 flex-shrink-0 group">
-            <div class="absolute inset-0 bg-gradient-to-tr from-primary/30 to-accent/30 rounded-full blur-2xl opacity-60 "></div>
-            <img src={SITE.author.avatar} alt={SITE.name} class="relative w-full h-full object-cover rounded-full border-4 border-white shadow-soft z-10 ">
+
+        <div class="order-first sm:order-last">
+            <img
+                src={avatar}
+                alt={`${name}, ${role} at ${institution}`}
+                width="144"
+                height="144"
+                class="h-28 w-28 rounded-2xl bg-surface object-cover ring-1 ring-ink/10 sm:h-36 sm:w-36"
+                loading="eager"
+                fetchpriority="high"
+            />
         </div>
     </div>
 </section>
-
-<!-- 打字机脚本 -->
-<script>
-    const textElement = document.getElementById('typewriter');
-    
-    let phrases = [];
-    if (textElement && textElement.dataset.phrases) {
-        try {
-            phrases = JSON.parse(textElement.dataset.phrases);
-        } catch (e) {
-            phrases = ["Hello World."];
-        }
-    }
-
-    let phraseIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-    
-    function type() {
-        if(!textElement || phrases.length === 0) return;
-        
-        const currentPhrase = phrases[phraseIndex];
-        
-        if (isDeleting) {
-            textElement.textContent = currentPhrase.substring(0, charIndex - 1);
-            charIndex--;
-        } else {
-            textElement.textContent = currentPhrase.substring(0, charIndex + 1);
-            charIndex++;
-        }
-        
-        let typeSpeed = isDeleting ? 50 : 100;
-        
-        if (!isDeleting && charIndex === currentPhrase.length) {
-            isDeleting = true;
-            typeSpeed = 2000; 
-        } else if (isDeleting && charIndex === 0) {
-            isDeleting = false;
-            phraseIndex = (phraseIndex + 1) % phrases.length;
-            typeSpeed = 500; 
-        }
-        
-        setTimeout(type, typeSpeed);
-    }
-    
-    document.addEventListener('DOMContentLoaded', type);
-</script>

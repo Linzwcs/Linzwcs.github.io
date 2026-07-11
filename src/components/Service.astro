@@ -1,81 +1,28 @@
 ---
-import { SERVICES } from '../data/profile';
+import type { CollectionEntry } from 'astro:content';
 
-// 复用您的配色配置，保持风格统一
-const themeConfig = {
-    primary: {
-        iconBg: 'bg-primary/10',
-        iconColor: 'text-primary',
-        tagBg: 'bg-primary/5 text-primary border-primary/10', // 新增：用于内部标签的样式
-    },
-    accent: {
-        iconBg: 'bg-accent/10',
-        iconColor: 'text-accent',
-        tagBg: 'bg-accent/5 text-accent border-accent/10',
-    },
-    emerald: {
-        iconBg: 'bg-emerald-100',
-        iconColor: 'text-emerald-600',
-        tagBg: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-    },
-    orange: {
-        iconBg: 'bg-orange-100',
-        iconColor: 'text-orange-500',
-        tagBg: 'bg-orange-50 text-orange-600 border-orange-200',
-    }
-};
+interface Props {
+    services: CollectionEntry<'services'>;
+}
+
+const { services } = Astro.props;
+const serviceItems = services.data.items;
 ---
 
-<section id="service" class="py-12 max-w-4xl mx-auto px-6">
-    <!-- 标题栏 -->
-    <div class="flex items-center gap-4 mb-8">
-        <h2 class="text-3xl font-bold text-ink">Service</h2>
-        <div class="h-1 flex-1 bg-stone-200 rounded-full"></div>
-    </div>
+<section id="service" class="mx-auto max-w-4xl scroll-mt-24 px-6 py-10 md:py-14">
+    <header class="mb-6 border-b border-line pb-5 md:mb-8">
+        <h2 class="text-3xl font-semibold tracking-tight text-ink md:text-4xl">Academic Service</h2>
+    </header>
 
-    <!-- 卡片网格 -->
-    <div class="grid md:grid-cols-2 gap-6">
-        {SERVICES.map((item) => {
-            const theme = themeConfig[item.theme] || themeConfig.primary;
-            const isList = Array.isArray(item.description);
-
-            return (
-                <div class="bg-white p-6 rounded-3xl border border-stone-100 shadow-sm hover:shadow-md transition group flex flex-col h-full hover:-translate-y-1 duration-300">
-                    <div class="flex justify-between items-start mb-4">
-                        <!-- 图标盒子 -->
-                        <div class={`w-10 h-10 rounded-xl ${theme.iconBg} ${theme.iconColor} flex items-center justify-center text-xl transition-transform group-hover:scale-110 duration-300`}>
-                            <i class={`fas ${item.icon}`}></i>
-                        </div>
-                        
-                        <!-- 右上角 Role 标签 (替代了原来的 Star) -->
-                        <div class="flex gap-2 text-xs font-bold mono text-sub bg-stone-50 px-3 py-1 rounded-full border border-stone-100">
-                            <span>{item.role}</span>
-                        </div>
-                    </div>
-                    
-                    <!-- 标题 -->
-                    <h3 class="text-lg font-bold text-ink mb-3 group-hover:text-ink/80 transition">
-                        {item.title}
-                    </h3>
-                    
-                    <!-- 内容区域：支持 数组列表 或 纯文本 -->
-                    <div class="mt-auto">
-                        {isList ? (
-                            <div class="flex flex-wrap gap-2">
-                                {item.description.map((tag) => (
-                                    <span class={`text-xs px-2 py-1 rounded-md border font-medium ${theme.tagBg}`}>
-                                        {tag}
-                                    </span>
-                                ))}
-                            </div>
-                        ) : (
-                            <p class="text-sm text-sub leading-relaxed">
-                                {item.description}
-                            </p>
-                        )}
-                    </div>
+    <ul class="divide-y divide-line border-b border-line">
+        {serviceItems.map((service) => (
+            <li class="grid gap-1 py-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:items-baseline sm:gap-8">
+                <div class="flex flex-wrap items-baseline gap-x-2">
+                    <h3 class="text-sm font-semibold text-ink">{service.title}</h3>
+                    {service.role && <span class="text-xs text-sub">{service.role}</span>}
                 </div>
-            );
-        })}
-    </div>
+                <p class="text-sm leading-6 text-sub sm:text-right">{service.description}</p>
+            </li>
+        ))}
+    </ul>
 </section>

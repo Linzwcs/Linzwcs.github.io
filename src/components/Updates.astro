@@ -1,0 +1,48 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+    updates: CollectionEntry<'updates'>;
+}
+
+const { updates } = Astro.props;
+const items = updates.data.items;
+---
+
+<section
+    id="updates"
+    class="mx-auto max-w-4xl scroll-mt-24 px-6 py-8 md:py-10"
+    aria-labelledby="updates-heading"
+>
+    <header class="mb-3 border-b border-line pb-4">
+        <h2 id="updates-heading" class="text-2xl font-semibold tracking-tight text-ink md:text-3xl">
+            Updates
+        </h2>
+    </header>
+
+    <ul class="divide-y divide-line border-b border-line">
+        {items.map((update) => (
+            <li class="grid gap-1.5 py-3 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-6">
+                <time class="pt-0.5 font-mono text-xs font-semibold tracking-wide text-primary">
+                    {update.date}
+                </time>
+                <p class="text-sm leading-6 text-sub">
+                    {update.links.map((link, index) => (
+                        <>
+                            {index > 0 && (index === update.links.length - 1 ? ' and ' : ', ')}
+                            <a
+                                href={link.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="font-medium text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:text-ink hover:decoration-primary focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                            >
+                                {link.label}
+                            </a>
+                        </>
+                    ))}
+                    {update.links.length > 0 && ' '}{update.text}
+                </p>
+            </li>
+        ))}
+    </ul>
+</section>

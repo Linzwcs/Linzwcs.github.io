@@ -1,40 +1,56 @@
 ---
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/inter/wght-italic.css';
+import '@fontsource-variable/source-serif-4/wght.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-600.css';
+import '../styles/global.css';
+
 interface Props {
-	title: string;
+    title: string;
+    description?: string;
+    author?: string;
 }
 
-const { title } = Astro.props;
+const {
+    title,
+    description = 'Academic portfolio and research homepage.',
+    author = 'Site author',
+} = Astro.props;
+
+const canonicalURL = Astro.site
+    ? new URL(Astro.url.pathname, Astro.site)
+    : Astro.url;
 ---
 
 <!doctype html>
-<html lang="zh" class="scroll-smooth">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="description" content="Academic Portfolio" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.jpg" />
-		<meta name="generator" content={Astro.generator} />
-        <!-- FontAwesome -->
-        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-        <!-- Google Fonts -->
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-		<title>{title}</title>
-        <style is:global>
-            /* 自定义滚动条 */
-            ::-webkit-scrollbar { width: 8px; }
-            ::-webkit-scrollbar-track { background: transparent; }
-            ::-webkit-scrollbar-thumb { background: #d6d3d1; border-radius: 4px; }
-            
-            .fade-in { animation: fadeIn 0.5s ease-in-out; }
-            @keyframes fadeIn {
-                from { opacity: 0; transform: translateY(10px); }
-                to { opacity: 1; transform: translateY(0); }
-            }
-        </style>
-	</head>
-	<body class="bg-paper text-ink selection:bg-primary/20 selection:text-primary">
-		<slot />
-	</body>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content={description} />
+        <meta name="author" content={author} />
+        <meta name="theme-color" content="#f4f7f9" />
+        <meta name="generator" content={Astro.generator} />
+
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="canonical" href={canonicalURL} />
+
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonicalURL} />
+        <meta name="twitter:card" content="summary" />
+
+        <title>{title}</title>
+    </head>
+    <body>
+        <a
+            href="#main-content"
+            class="fixed left-4 top-4 z-[100] -translate-y-24 rounded-sm bg-ink px-4 py-2 text-sm font-medium text-paper transition-transform focus:translate-y-0"
+        >
+            Skip to content
+        </a>
+        <slot />
+    </body>
 </html>

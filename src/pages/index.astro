@@ -1,26 +1,64 @@
 ---
-// src/pages/index.astro
+import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
 import Research from '../components/Research.astro';
-import Code from '../components/Code.astro';    
+import Code from '../components/Code.astro';
 import Music from '../components/Music.astro';
 import Footer from '../components/Footer.astro';
-import Service from '../components/Service.astro'
+import Service from '../components/Service.astro';
 import Experience from '../components/Experience.astro';
-import { SITE } from '../data/profile';
+import Updates from '../components/Updates.astro';
+
+const [
+    profiles,
+    publicationDocuments,
+    projectDocuments,
+    experienceDocuments,
+    awardDocuments,
+    serviceDocuments,
+    musicDocuments,
+    updateDocuments,
+] = await Promise.all([
+    getCollection('profile'),
+    getCollection('publications'),
+    getCollection('projects'),
+    getCollection('experiences'),
+    getCollection('awards'),
+    getCollection('services'),
+    getCollection('music'),
+    getCollection('updates'),
+]);
+
+const profile = profiles[0];
+const publications = publicationDocuments[0];
+const projects = projectDocuments[0];
+const experiences = experienceDocuments[0];
+const awards = awardDocuments[0];
+const services = serviceDocuments[0];
+const music = musicDocuments[0];
+const updates = updateDocuments[0];
+
+if (!profile || !publications || !projects || !experiences || !awards || !services || !music || !updates) {
+    throw new Error('Each content section must contain its single Markdown file. See README.md for the expected paths.');
+}
 ---
 
-<Layout title={SITE.title}>
-    <Navbar />
-    <main>
-        <Hero />
-		<Code /> 
-        <Research />
-        <Experience />
-        <Service />
-        <Music />
+<Layout
+    title={profile.data.siteTitle}
+    description={profile.data.description}
+    author={profile.data.name}
+>
+    <Navbar profile={profile} />
+    <main id="main-content">
+        <Hero profile={profile} />
+        <Updates updates={updates} />
+        <Research publications={publications} profileName={profile.data.name} />
+        <Code projects={projects} profile={profile} />
+        <Experience experiences={experiences} awards={awards} />
+        <Service services={services} />
+        <Music music={music} profile={profile} />
     </main>
-    <Footer />
+    <Footer profile={profile} />
 </Layout>
