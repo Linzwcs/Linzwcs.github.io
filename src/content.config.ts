@@ -19,9 +19,7 @@ const profile = defineCollection({
     github: z.string().optional(),
     scholar: z.string().optional(),
     cv: z.string().optional(),
-    bilibili: z.string().optional(),
     projectsIntro: z.string().optional(),
-    beyondIntro: z.string().optional(),
     footerText: z.string().optional(),
   }),
 });
@@ -93,20 +91,6 @@ const services = defineCollection({
   }),
 });
 
-const music = defineCollection({
-  loader: glob({ pattern: 'music.md', base: './src/content/music' }),
-  schema: z.object({
-    items: z.array(z.object({
-      title: z.string(),
-      type: z.string(),
-      platform: z.string(),
-      url: z.string(),
-      cover: z.string().optional(),
-      description: z.string().optional(),
-    })),
-  }),
-});
-
 const updates = defineCollection({
   loader: glob({ pattern: 'updates.md', base: './src/content/updates' }),
   schema: z.object({
@@ -125,6 +109,5 @@ export const collections = {
   experiences,
   awards,
   services,
-  music,
   updates,
 };

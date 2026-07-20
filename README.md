@@ -25,8 +25,7 @@ src/content/
 ├── updates/updates.md
 ├── experiences/experiences.md
 ├── awards/awards.md
-├── services/services.md
-└── music/music.md
+└── services/services.md
 ```
 
 每个板块只有一个 Markdown 文件。条目集中写在 frontmatter 的 `items` 数组中，页面顺序就是文件内从上到下的顺序；调整顺序时移动完整的 `- ...` 条目块即可，所有板块都不再使用 `order`。
@@ -47,9 +46,7 @@ email: "you@example.com"
 github: "https://github.com/username"
 scholar: "https://scholar.google.com/..."
 cv: "/cv.pdf"
-bilibili: "https://space.bilibili.com/..."
 projectsIntro: "A short introduction to your projects."
-beyondIntro: "Your interests beyond research."
 footerText: "Research, code, and music."
 ---
 
@@ -114,7 +111,6 @@ items:
 - `experiences.md`：`organization`、`role`、`date`、可选 `location`、`type: research|education`、可选 `description`。
 - `awards.md`：`title`、`award`、`year`。
 - `services.md`：`title`、可选 `role`、`description`。
-- `music.md`：`title`、`type`、`platform`、`url`、可选 `cover` 和 `description`。
 - `updates.md`：`date`、`text` 和可选 `links`。
 
 字段校验集中在 `src/content.config.ts`。写错字段或类型时，Astro 构建会直接指出对应 Markdown 文件。
