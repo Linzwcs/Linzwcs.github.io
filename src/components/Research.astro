@@ -31,7 +31,6 @@ const buildPublicationSections = (items: PublicationItem[]) => CATEGORY_ORDER.ma
     return { ...category, papers, years };
 });
 
-const publicationSections = buildPublicationSections(publicationItems);
 const featuredPublicationSections = buildPublicationSections(featuredPublications)
     .filter((section) => section.papers.length > 0);
 const morePublicationSections = buildPublicationSections(
@@ -60,60 +59,35 @@ const getCompactVenue = (venue: string, year: number) => {
 
 <section
     id="research"
-    class="mx-auto max-w-4xl scroll-mt-24 px-6 py-10 md:py-14"
+    class="mx-auto max-w-[860px] scroll-mt-24 px-6 py-9 md:py-12"
     aria-labelledby="publications-heading"
 >
-    <header class="mb-1 border-b border-line pb-5 md:pb-6">
-        <h2 id="publications-heading" class="text-3xl font-semibold tracking-tight text-ink md:text-4xl">
+    <header class="mb-1 border-b border-line pb-4 md:pb-6">
+        <h2 id="publications-heading" class="text-2xl font-medium tracking-tight text-ink md:text-3xl">
             Publications
         </h2>
-
-        <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-2" aria-label="Publication categories">
-            {publicationSections.map((section) => (
-                <li
-                    class="inline-flex items-baseline gap-2 text-sm font-medium text-sub"
-                    aria-label={`${section.label}, ${section.papers.length} ${section.papers.length === 1 ? 'paper' : 'papers'}`}
-                >
-                    <span>{section.label}</span>
-                    <span class="font-mono text-xs text-sub/70" aria-hidden="true">
-                        {section.papers.length}
-                    </span>
-                </li>
-            ))}
-        </ul>
     </header>
 
     {featuredPublications.length > 0 && (
         <section
             id="publications-selected"
             class="scroll-mt-24 border-b border-line py-7 md:py-8"
-            aria-labelledby="publications-selected-heading"
+            aria-label="Selected publications"
         >
-            <header class="mb-4 flex items-baseline justify-between gap-4">
-                <h3 id="publications-selected-heading" class="text-xl font-semibold tracking-tight text-ink md:text-2xl">
-                    Selected Publications
-                </h3>
-                <p class="font-mono text-xs text-sub">
-                    {featuredPublications.length} selected
-                </p>
-            </header>
-
-            <div class="divide-y divide-line">
+            <div class="space-y-7">
                 {featuredPublicationSections.map((section) => (
-                    <section class="py-5 first:pt-0 last:pb-0" aria-labelledby={`publications-selected-${section.key}`}>
-                        <header class="mb-3 flex items-baseline justify-between gap-4">
-                            <h4
+                    <details class="publication-category" open>
+                        <summary class="category-toggle">
+                            <h3
                                 id={`publications-selected-${section.key}`}
-                                class="text-xs font-semibold uppercase tracking-[0.14em] text-primary"
+                                class="font-sans text-xs font-medium uppercase tracking-[0.12em] text-sub"
                             >
                                 {section.label}
-                            </h4>
-                            <p class="font-mono text-[10px] text-sub">
-                                {section.papers.length} {section.papers.length === 1 ? 'paper' : 'papers'}
-                            </p>
-                        </header>
+                            </h3>
+                            <span class="category-indicator" aria-hidden="true"></span>
+                        </summary>
 
-                        <ol class="divide-y divide-line/80" role="list">
+                        <ol class="space-y-6" role="list">
                 {section.papers.map((paper) => {
                     const links = getLinks(paper);
                     const authors = paper.authors.split(',').map((author) => author.trim()).filter(Boolean);
@@ -123,20 +97,20 @@ const getCompactVenue = (venue: string, year: number) => {
                     const venue = getCompactVenue(paper.venue, paper.year);
 
                     return (
-                        <li class="grid gap-2 py-3.5 first:pt-0 last:pb-0 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-5">
+                        <li class="grid gap-2 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-5">
                             <p class="flex items-center gap-2 sm:block sm:pt-0.5">
-                                <span class="inline-flex rounded-sm bg-primary px-1.5 py-0.5 font-sans text-[9px] font-semibold uppercase tracking-[0.08em] text-paper">
+                                <span class="inline-flex font-sans text-[11px] font-medium text-primary">
                                     {venue.label}
                                 </span>
-                                <span class="font-mono text-[9px] font-medium uppercase tracking-[0.06em] text-sub sm:mt-1 sm:block">
+                                <span class="font-mono text-[11px] tracking-normal text-sub sm:mt-1 sm:block">
                                     {venue.meta}
                                 </span>
                             </p>
 
                             <div class="min-w-0">
-                                <h5 class="text-lg font-semibold leading-snug text-ink md:text-xl">
+                                <h4 class="text-lg font-medium leading-snug text-ink md:text-xl">
                                     {paper.title}
-                                </h5>
+                                </h4>
 
                                 <p class="mt-1 text-xs leading-5 text-sub md:text-sm">
                                     {authors.map((author, authorIndex) => {
@@ -178,7 +152,7 @@ const getCompactVenue = (venue: string, year: number) => {
                     );
                 })}
                         </ol>
-                    </section>
+                    </details>
                 ))}
             </div>
         </section>
@@ -201,19 +175,17 @@ const getCompactVenue = (venue: string, year: number) => {
 
             <div class="divide-y divide-line border-t border-line">
         {morePublicationSections.map((section) => (
-            <section
+            <details
                 id={`publications-more-${section.key}`}
-                class="scroll-mt-24 py-8 md:py-10"
-                aria-labelledby={`publications-more-${section.key}-heading`}
+                class="publication-category scroll-mt-24 py-6"
+                open
             >
-                <header class="mb-5 flex items-baseline justify-between gap-4 md:mb-6">
+                <summary class="category-toggle">
                     <h3 id={`publications-more-${section.key}-heading`} class="text-2xl font-semibold tracking-tight text-ink md:text-3xl">
                         {section.label}
                     </h3>
-                    <p class="font-mono text-xs text-sub">
-                        {section.papers.length} {section.papers.length === 1 ? 'paper' : 'papers'}
-                    </p>
-                </header>
+                    <span class="category-indicator" aria-hidden="true"></span>
+                </summary>
 
                 {section.years.length > 0 ? (
                     <div class="divide-y divide-line/80">
@@ -228,7 +200,6 @@ const getCompactVenue = (venue: string, year: number) => {
                                 >
                                     {group.year}
                                 </h4>
-
                                 <ol class="divide-y divide-line" role="list">
                                     {group.papers.map((paper, index) => {
                                         const links = getLinks(paper);
@@ -240,12 +211,12 @@ const getCompactVenue = (venue: string, year: number) => {
                                         return (
                                             <li class:list={['pb-5 last:pb-0', index > 0 && 'pt-5']}>
                                                 <p class="mb-2">
-                                                    <span class="inline-flex rounded-sm border border-primary/40 bg-primary/5 px-2 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.1em] text-primary">
+                                                    <span class="inline-flex font-sans text-xs font-medium text-primary">
                                                         {paper.venue}
                                                     </span>
                                                 </p>
 
-                                                <h5 class="text-lg font-semibold leading-snug text-ink md:text-xl">
+                                                <h5 class="text-lg font-medium leading-snug text-ink md:text-xl">
                                                     {paper.title}
                                                 </h5>
 
@@ -296,9 +267,47 @@ const getCompactVenue = (venue: string, year: number) => {
                 ) : (
                     <p class="text-sm text-sub">No publications listed yet.</p>
                 )}
-            </section>
+            </details>
         ))}
             </div>
         </details>
     )}
 </section>
+
+<style>
+    .category-toggle {
+        display: flex;
+        min-height: 44px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        cursor: pointer;
+        list-style: none;
+    }
+
+    .category-toggle::-webkit-details-marker {
+        display: none;
+    }
+
+    .publication-category[open] > .category-toggle {
+        margin-bottom: 1rem;
+    }
+
+    .category-toggle:hover {
+        color: theme('colors.primary');
+    }
+
+    .category-indicator {
+        color: theme('colors.sub');
+        font-size: 1rem;
+        font-weight: 400;
+    }
+
+    .category-indicator::before {
+        content: '+';
+    }
+
+    .publication-category[open] > .category-toggle .category-indicator::before {
+        content: '−';
+    }
+</style>

@@ -4,13 +4,13 @@ export default {
     theme: {
       extend: {
         colors: {
-          paper: '#f4f7f9',
-          surface: '#fbfcfd',
-          ink: '#18242e',
-          sub: '#5e6b76',
-          primary: '#315f7a',
-          accent: '#6f8490',
-          line: '#d8e1e7',
+          paper: '#faf9f6',
+          surface: '#f2f0eb',
+          ink: '#292b28',
+          sub: '#686c65',
+          primary: '#496353',
+          accent: '#879184',
+          line: '#e5e5dd',
         },
         fontFamily: {
           sans: [

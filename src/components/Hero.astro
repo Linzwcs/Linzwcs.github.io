@@ -17,23 +17,23 @@ const profiles = [
 ].filter((item): item is { label: string; href: string; external: boolean } => Boolean(item.href));
 ---
 
-<section id="home" class="mx-auto max-w-4xl scroll-mt-20 px-6 pb-10 pt-12 sm:pb-14 sm:pt-20">
-    <div class="grid items-start gap-10 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-14">
+<section id="home" class="mx-auto max-w-[860px] scroll-mt-20 px-6 pb-12 pt-14 sm:pb-16 sm:pt-24">
+    <div class="grid items-start gap-10 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-12">
         <div>
-            <p class="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-primary">
+            <p class="mb-4 text-sm font-medium tracking-wide text-sub">
                 {role} <span class="text-sub">at {institution}</span>
             </p>
 
-            <h1 class="mb-6 font-serif text-5xl font-semibold leading-none tracking-tight text-ink sm:text-6xl">
+            <h1 class="mb-6 font-serif text-5xl font-medium leading-[1.08] tracking-[-0.035em] text-ink sm:text-6xl">
                 {name}
             </h1>
 
-            <div class="max-w-2xl space-y-3 text-base leading-7 text-sub [&_a]:font-medium [&_a]:text-primary [&_a]:underline [&_a]:decoration-primary/30 [&_a]:underline-offset-4 [&_b]:font-semibold [&_b]:text-ink [&_p+p]:mt-3 [&_strong]:font-semibold [&_strong]:text-ink">
+            <div class="max-w-2xl space-y-3 text-[15px] leading-7 text-sub [&_a]:font-medium [&_a]:text-primary [&_a]:underline [&_a]:decoration-primary/30 [&_a]:underline-offset-4 [&_b]:font-semibold [&_b]:text-ink [&_p+p]:mt-3 [&_strong]:font-semibold [&_strong]:text-ink">
                 <Content />
             </div>
 
             {profiles.length > 0 && (
-                <nav class="mt-8" aria-label="Contact and academic profiles">
+                <nav class="mt-6" aria-label="Contact and academic profiles">
                     <ul class="flex flex-wrap items-center gap-x-6 gap-y-3">
                         {profiles.map((item) => (
                             <li>
@@ -41,7 +41,7 @@ const profiles = [
                                     href={item.href}
                                     target={item.external ? '_blank' : undefined}
                                     rel={item.external ? 'noreferrer' : undefined}
-                                    class="border-b border-primary/40 pb-0.5 text-sm font-semibold text-ink transition-colors hover:border-primary hover:text-primary focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                                    class="border-b border-transparent pb-0.5 text-sm font-medium text-ink transition-colors hover:border-primary hover:text-primary focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
                                 >
                                     {item.label}
                                     {item.external && <span class="sr-only"> (opens in a new tab)</span>}
@@ -59,7 +59,7 @@ const profiles = [
                 alt={`${name}, ${role} at ${institution}`}
                 width="144"
                 height="144"
-                class="h-28 w-28 rounded-2xl bg-surface object-cover ring-1 ring-ink/10 sm:h-36 sm:w-36"
+                class="h-28 w-28 rounded-full bg-surface object-cover sm:h-32 sm:w-32"
                 loading="eager"
                 fetchpriority="high"
             />

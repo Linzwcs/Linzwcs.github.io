@@ -48,7 +48,12 @@ const projects = defineCollection({
     items: z.array(z.object({
       title: z.string(),
       status: z.string(),
+      category: z.string().optional(),
       description: z.string(),
+      highlights: z.array(z.object({
+        label: z.string(),
+        text: z.string(),
+      })).default([]),
       url: z.string().optional(),
       links: z.array(link).default([]),
     })),

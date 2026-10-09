@@ -11,19 +11,19 @@ const items = updates.data.items;
 
 <section
     id="updates"
-    class="mx-auto max-w-4xl scroll-mt-24 px-6 py-8 md:py-10"
+    class="mx-auto max-w-[860px] scroll-mt-24 px-6 pb-9 pt-0 md:pb-12"
     aria-labelledby="updates-heading"
 >
-    <header class="mb-3 border-b border-line pb-4">
-        <h2 id="updates-heading" class="text-2xl font-semibold tracking-tight text-ink md:text-3xl">
+    <header class="mb-4 border-t border-line pt-7">
+        <h2 id="updates-heading" class="text-xl font-medium tracking-tight text-ink">
             Updates
         </h2>
     </header>
 
-    <ul class="divide-y divide-line border-b border-line">
+    <ul class="space-y-1">
         {items.map((update) => (
-            <li class="grid gap-1.5 py-3 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-6">
-                <time class="pt-0.5 font-mono text-xs font-semibold tracking-wide text-primary">
+            <li class="grid gap-1.5 py-2 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-6">
+                <time class="pt-0.5 font-mono text-xs tracking-wide text-sub">
                     {update.date}
                 </time>
                 <p class="text-sm leading-6 text-sub">

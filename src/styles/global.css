@@ -28,8 +28,13 @@
     text-wrap: balance;
   }
 
+  main {
+    padding-bottom: 3rem;
+  }
+
   p {
     text-wrap: pretty;
+    overflow-wrap: break-word;
   }
 
   ::selection {
