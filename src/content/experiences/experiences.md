@@ -13,7 +13,7 @@ items:
     description: "Researching context compaction and cross-session memory for agents."
   - organization: "Shanghai AI Laboratory"
     role: "Research Intern"
-    date: "2024.09 - Present"
+    date: "2024.09 - 2026.05"
     location: "Shanghai, China"
     type: "internship"
     description: "Researching large language models and musical reasoning."
