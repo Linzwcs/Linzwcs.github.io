@@ -1,44 +1,24 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-    content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
+    content: ['./src/**/*.{astro,html,md,ts}'],
     theme: {
-      extend: {
-        colors: {
-          paper: '#faf9f6',
-          surface: '#f2f0eb',
-          ink: '#292b28',
-          sub: '#686c65',
-          primary: '#496353',
-          accent: '#879184',
-          line: '#e5e5dd',
+        extend: {
+            colors: {
+                canvas: '#e9eef0',
+                paper: '#fcfcf9',
+                sky: '#dde9ed',
+                edge: '#748e9c',
+                frame: '#b6ccd5',
+                ink: '#172d3b',
+                sub: '#3e5665',
+                primary: '#245e76',
+                line: '#cbd6d7',
+            },
+            fontFamily: {
+                sans: ['"Inter Variable"', 'system-ui', 'sans-serif'],
+                pixel: ['"Pixelify Sans Variable"', 'monospace'],
+            },
         },
-        fontFamily: {
-          sans: [
-            '"Inter Variable"',
-            'ui-sans-serif',
-            'system-ui',
-            '-apple-system',
-            'BlinkMacSystemFont',
-            '"Segoe UI"',
-            'sans-serif',
-          ],
-          serif: [
-            '"Source Serif 4 Variable"',
-            '"Iowan Old Style"',
-            '"Palatino Linotype"',
-            'Palatino',
-            'Georgia',
-            'serif',
-          ],
-          mono: [
-            '"IBM Plex Mono"',
-            '"SFMono-Regular"',
-            'Consolas',
-            '"Liberation Mono"',
-            'monospace',
-          ],
-        },
-      }
     },
     plugins: [],
-}
+};

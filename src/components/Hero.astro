@@ -3,11 +3,13 @@ import { render, type CollectionEntry } from 'astro:content';
 
 interface Props {
     profile: CollectionEntry<'profile'>;
+    hasInternships: boolean;
+    hasPublications: boolean;
 }
 
-const { profile } = Astro.props;
+const { profile, hasInternships, hasPublications } = Astro.props;
 const { Content } = await render(profile);
-const { name, role, institution, avatar, email, scholar, github, cv } = profile.data;
+const { name, avatar, email, scholar, github, cv } = profile.data;
 
 const profiles = [
     { label: 'Email', href: email ? `mailto:${email}` : undefined, external: false },
@@ -17,52 +19,161 @@ const profiles = [
 ].filter((item): item is { label: string; href: string; external: boolean } => Boolean(item.href));
 ---
 
-<section id="home" class="mx-auto max-w-[860px] scroll-mt-20 px-6 pb-12 pt-14 sm:pb-16 sm:pt-24">
-    <div class="grid items-start gap-10 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-12">
-        <div>
-            <p class="mb-4 text-sm font-medium tracking-wide text-sub">
-                {role} <span class="text-sub">at {institution}</span>
-            </p>
-
-            <h1 class="mb-6 font-serif text-5xl font-medium leading-[1.08] tracking-[-0.035em] text-ink sm:text-6xl">
-                {name}
-            </h1>
-
-            <div class="max-w-2xl space-y-3 text-[15px] leading-7 text-sub [&_a]:font-medium [&_a]:text-primary [&_a]:underline [&_a]:decoration-primary/30 [&_a]:underline-offset-4 [&_b]:font-semibold [&_b]:text-ink [&_p+p]:mt-3 [&_strong]:font-semibold [&_strong]:text-ink">
-                <Content />
-            </div>
-
-            {profiles.length > 0 && (
-                <nav class="mt-6" aria-label="Contact and academic profiles">
-                    <ul class="flex flex-wrap items-center gap-x-6 gap-y-3">
-                        {profiles.map((item) => (
-                            <li>
-                                <a
-                                    href={item.href}
-                                    target={item.external ? '_blank' : undefined}
-                                    rel={item.external ? 'noreferrer' : undefined}
-                                    class="border-b border-transparent pb-0.5 text-sm font-medium text-ink transition-colors hover:border-primary hover:text-primary focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-                                >
-                                    {item.label}
-                                    {item.external && <span class="sr-only"> (opens in a new tab)</span>}
-                                </a>
-                            </li>
-                        ))}
-                    </ul>
+<section id="home" class="masthead" aria-labelledby="home-heading">
+    <div class="site-width">
+        <header class="masthead-bar">
+            <span class="pixel-mark" aria-hidden="true"></span>
+            {(hasInternships || hasPublications) && (
+                <nav class="section-links" aria-label="Page sections">
+                    {hasInternships && <a class="pixel-tab" href="#internships">Internships</a>}
+                    {hasPublications && <a class="pixel-tab" href="#research">Publications</a>}
                 </nav>
             )}
-        </div>
+        </header>
 
-        <div class="order-first sm:order-last">
-            <img
-                src={avatar}
-                alt={`${name}, ${role} at ${institution}`}
-                width="144"
-                height="144"
-                class="h-28 w-28 rounded-full bg-surface object-cover sm:h-32 sm:w-32"
-                loading="eager"
-                fetchpriority="high"
-            />
+        <div class="profile">
+            <h1 id="home-heading">{name}</h1>
+
+            <div class="portrait pixel-frame">
+                <img
+                    src={avatar}
+                    alt={`Portrait of ${name}`}
+                    width="1163"
+                    height="1163"
+                    fetchpriority="high"
+                />
+            </div>
+
+            <div class="profile-content">
+                <div class="biography">
+                    <Content />
+                </div>
+
+                {profiles.length > 0 && (
+                    <nav aria-label="Contact and academic profiles">
+                        <ul class="profile-links" role="list">
+                            {profiles.map(({ label, href, external }) => (
+                                <li>
+                                    <a class="pixel-tab" href={href} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined}>
+                                        {label}{external && <span class="sr-only"> (opens in a new tab)</span>}
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
+                )}
+            </div>
         </div>
     </div>
 </section>
+
+<style>
+    .masthead {
+        --grid-line: theme('colors.primary' / 5%);
+        border-bottom: 1px solid theme('colors.edge');
+        background-color: theme('colors.sky');
+        background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+            linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+        background-size: calc(4 * var(--pixel)) calc(4 * var(--pixel));
+    }
+
+    .masthead-bar {
+        display: flex;
+        min-height: 3.25rem;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid theme('colors.frame');
+        color: theme('colors.primary');
+    }
+
+    .section-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.5rem;
+        margin-left: 0.75rem;
+        padding-block: 0.4rem;
+    }
+
+    .profile {
+        display: grid;
+        grid-template:
+            "photo .      " 1fr
+            "photo name   " auto
+            "photo content" auto
+            "photo .      " 1fr
+            / clamp(10.5rem, 24vw, 14rem) minmax(0, 1fr);
+        column-gap: clamp(1.75rem, 5vw, 3.5rem);
+        padding-block: clamp(1.65rem, 4.5vw, 3rem);
+    }
+
+    h1 {
+        grid-area: name;
+        margin: 0 0 1rem;
+        font-size: clamp(2.8rem, 6.25vw, 4.4rem);
+        letter-spacing: -0.04em;
+        line-height: 1;
+    }
+
+    .portrait {
+        grid-area: photo;
+        align-self: center;
+        margin: 0 var(--pixel) var(--pixel) 0;
+        padding: var(--pixel);
+    }
+
+    .portrait img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+        object-fit: cover;
+    }
+
+    .profile-content {
+        grid-area: content;
+    }
+
+    .biography {
+        max-width: 48ch;
+        color: theme('colors.sub');
+        font-size: clamp(1rem, 1.5vw, 1.0625rem);
+        line-height: 1.75;
+    }
+
+    .biography :global(p + p) {
+        margin-top: 0.7rem;
+    }
+
+    .biography :global(strong) {
+        color: theme('colors.ink');
+        font-weight: 600;
+    }
+
+    .profile-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1.15rem;
+    }
+
+    @media (max-width: 639px) {
+        .profile {
+            grid-template: "name" "photo" "content" / minmax(0, 1fr);
+            gap: 1.2rem;
+        }
+
+        h1 {
+            margin-bottom: 0;
+        }
+
+        .portrait {
+            width: min(54vw, 12rem);
+        }
+    }
+
+    @media (max-width: 359px) {
+        h1 {
+            font-size: 2.75rem;
+        }
+    }
+</style>

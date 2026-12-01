@@ -1,0 +1,76 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+    items: CollectionEntry<'experiences'>['data']['items'];
+}
+
+const { items } = Astro.props;
+---
+
+<section id="internships" class="site-width internships" aria-labelledby="internships-heading">
+    <h2 id="internships-heading">Internships</h2>
+    <ul role="list">
+        {items.map(({ organization, role, date, location, description }) => (
+            <li>
+                <div class="internship-heading">
+                    <h3>{organization}</h3>
+                    <p class="internship-date">{date}</p>
+                </div>
+                <p class="internship-role">{role}{location && ` · ${location}`}</p>
+                {description && <p class="internship-description">{description}</p>}
+            </li>
+        ))}
+    </ul>
+</section>
+
+<style>
+    .internships {
+        padding-top: clamp(1.7rem, 4vw, 2.6rem);
+        scroll-margin-top: 1rem;
+    }
+
+    h2 {
+        padding-bottom: 0.85rem;
+        border-bottom: 1px solid theme('colors.edge');
+        font-size: clamp(2.1rem, 4.75vw, 2.75rem);
+        letter-spacing: -0.04em;
+        line-height: 1.02;
+    }
+
+    li {
+        padding-block: 0.9rem;
+        border-bottom: 1px solid theme('colors.line');
+    }
+
+    .internship-heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.25rem 0.75rem;
+    }
+
+    h3 {
+        color: theme('colors.primary');
+        font-size: 1.3125rem;
+        line-height: 1.35;
+    }
+
+    .internship-date {
+        color: theme('colors.sub');
+        font-family: theme('fontFamily.pixel');
+        font-variant-numeric: tabular-nums;
+    }
+
+    .internship-role {
+        margin-top: 0.2rem;
+        color: theme('colors.sub');
+        font-size: 0.9rem;
+    }
+
+    .internship-description {
+        margin-top: 0.35rem;
+        line-height: 1.55;
+    }
+</style>

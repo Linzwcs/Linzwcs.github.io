@@ -1,44 +1,21 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
-import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
+import Internships from '../components/Internships.astro';
 import Research from '../components/Research.astro';
-import Code from '../components/Code.astro';
-import Footer from '../components/Footer.astro';
-import Service from '../components/Service.astro';
-import Experience from '../components/Experience.astro';
-import Updates from '../components/Updates.astro';
 
-const [
-    profiles,
-    publicationDocuments,
-    projectDocuments,
-    experienceDocuments,
-    awardDocuments,
-    serviceDocuments,
-    updateDocuments,
-] = await Promise.all([
+const [[profile], [publications], [experiences]] = await Promise.all([
     getCollection('profile'),
     getCollection('publications'),
-    getCollection('projects'),
     getCollection('experiences'),
-    getCollection('awards'),
-    getCollection('services'),
-    getCollection('updates'),
 ]);
 
-const profile = profiles[0];
-const publications = publicationDocuments[0];
-const projects = projectDocuments[0];
-const experiences = experienceDocuments[0];
-const awards = awardDocuments[0];
-const services = serviceDocuments[0];
-const updates = updateDocuments[0];
-
-if (!profile || !publications || !projects || !experiences || !awards || !services || !updates) {
-    throw new Error('Each content section must contain its single Markdown file. See README.md for the expected paths.');
+if (!profile || !publications) {
+    throw new Error('Add the profile and publications Markdown files listed in README.md.');
 }
+
+const internships = experiences?.data.items.filter((item) => item.type === 'internship') ?? [];
 ---
 
 <Layout
@@ -46,14 +23,13 @@ if (!profile || !publications || !projects || !experiences || !awards || !servic
     description={profile.data.description}
     author={profile.data.name}
 >
-    <Navbar profile={profile} />
-    <main id="main-content">
-        <Hero profile={profile} />
-        <Updates updates={updates} />
+    <main id="main-content" class="page-frame pixel-frame">
+        <Hero
+            profile={profile}
+            hasInternships={internships.length > 0}
+            hasPublications={publications.data.items.length > 0}
+        />
+        {internships.length > 0 && <Internships items={internships} />}
         <Research publications={publications} profileName={profile.data.name} />
-        <Code projects={projects} profile={profile} />
-        <Experience experiences={experiences} awards={awards} />
-        <Service services={services} />
     </main>
-    <Footer profile={profile} />
 </Layout>

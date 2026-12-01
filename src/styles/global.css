@@ -4,36 +4,30 @@
 
 @layer base {
   :root {
+    --pixel: 4px;
     color-scheme: light;
     font-synthesis: none;
     text-rendering: optimizeLegibility;
   }
 
-  html {
-    @apply scroll-smooth bg-paper;
-    scrollbar-gutter: stable;
-  }
-
   body {
-    @apply min-h-screen bg-paper font-sans text-ink antialiased;
+    @apply min-h-screen bg-canvas font-sans text-ink antialiased;
   }
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    @apply font-serif;
-    text-wrap: balance;
+  h1, h2, h3 {
+    font-family: theme('fontFamily.pixel');
+    font-weight: 650;
   }
 
-  main {
-    padding-bottom: 3rem;
+  a {
+    @apply text-primary underline decoration-primary/35 underline-offset-4;
+  }
+
+  a:hover {
+    @apply decoration-current;
   }
 
   p {
-    text-wrap: pretty;
     overflow-wrap: break-word;
   }
 
@@ -46,17 +40,53 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+@layer components {
+  .pixel-frame {
+    border: 1px solid theme('colors.edge');
+    background: theme('colors.paper');
+    box-shadow: var(--pixel) var(--pixel) 0 theme('colors.frame');
   }
 
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .pixel-mark {
+    width: calc(3 * var(--pixel));
+    height: calc(3 * var(--pixel));
+    flex: none;
+    background: currentColor;
+    clip-path: polygon(
+      33.333% 0, 66.667% 0, 66.667% 33.333%, 100% 33.333%,
+      100% 66.667%, 66.667% 66.667%, 66.667% 100%, 33.333% 100%,
+      33.333% 66.667%, 0 66.667%, 0 33.333%, 33.333% 33.333%
+    );
+  }
+
+  .pixel-tab {
+    display: inline-flex;
+    min-height: 2.25rem;
+    align-items: center;
+    padding: var(--pixel) calc(2 * var(--pixel));
+    border: 1px solid theme('colors.edge');
+    background: theme('colors.paper');
+    font-family: theme('fontFamily.pixel');
+    font-size: 1.0625rem;
+    font-weight: 550;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+
+  .pixel-tab:hover,
+  .pixel-tab:focus-visible {
+    border-color: theme('colors.primary');
+    box-shadow: var(--pixel) var(--pixel) 0 theme('colors.frame');
+  }
+
+  .page-frame {
+    width: calc(100% - 2 * clamp(0.625rem, 4vw, 2.75rem));
+    max-width: 58rem;
+    margin: clamp(0.625rem, 4vw, 3rem) auto;
+  }
+
+  .site-width {
+    width: calc(100% - 2 * clamp(1rem, 4vw, 2.75rem));
+    margin-inline: auto;
   }
 }

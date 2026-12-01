@@ -1,26 +1,17 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-const link = z.object({
-  label: z.string(),
-  url: z.string(),
-});
-
 const profile = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/profile' }),
+  loader: glob({ pattern: 'home.md', base: './src/content/profile' }),
   schema: z.object({
     siteTitle: z.string(),
     description: z.string(),
     name: z.string(),
-    role: z.string(),
-    institution: z.string(),
     avatar: z.string(),
     email: z.string().email(),
     github: z.string().optional(),
     scholar: z.string().optional(),
     cv: z.string().optional(),
-    projectsIntro: z.string().optional(),
-    footerText: z.string().optional(),
   }),
 });
 
@@ -33,29 +24,10 @@ const publications = defineCollection({
       equalContribution: z.boolean().default(false),
       venue: z.string(),
       year: z.number().int(),
-      category: z.enum(['agent', 'language', 'music']),
-      featured: z.boolean().default(false),
+      category: z.enum(['agent', 'language', 'music']).optional(),
       paper: z.string().optional(),
       code: z.string().optional(),
       talk: z.string().optional(),
-    })),
-  }),
-});
-
-const projects = defineCollection({
-  loader: glob({ pattern: 'projects.md', base: './src/content/projects' }),
-  schema: z.object({
-    items: z.array(z.object({
-      title: z.string(),
-      status: z.string(),
-      category: z.string().optional(),
-      description: z.string(),
-      highlights: z.array(z.object({
-        label: z.string(),
-        text: z.string(),
-      })).default([]),
-      url: z.string().optional(),
-      links: z.array(link).default([]),
     })),
   }),
 });
@@ -68,51 +40,10 @@ const experiences = defineCollection({
       role: z.string(),
       date: z.string(),
       location: z.string().optional(),
-      type: z.enum(['research', 'education']),
+      type: z.enum(['internship', 'research', 'education']),
       description: z.string().optional(),
     })),
   }),
 });
 
-const awards = defineCollection({
-  loader: glob({ pattern: 'awards.md', base: './src/content/awards' }),
-  schema: z.object({
-    items: z.array(z.object({
-      title: z.string(),
-      award: z.string(),
-      year: z.number().int(),
-    })),
-  }),
-});
-
-const services = defineCollection({
-  loader: glob({ pattern: 'services.md', base: './src/content/services' }),
-  schema: z.object({
-    items: z.array(z.object({
-      title: z.string(),
-      role: z.string().optional(),
-      description: z.string(),
-    })),
-  }),
-});
-
-const updates = defineCollection({
-  loader: glob({ pattern: 'updates.md', base: './src/content/updates' }),
-  schema: z.object({
-    items: z.array(z.object({
-      date: z.string(),
-      text: z.string(),
-      links: z.array(link).default([]),
-    })),
-  }),
-});
-
-export const collections = {
-  profile,
-  publications,
-  projects,
-  experiences,
-  awards,
-  services,
-  updates,
-};
+export const collections = { profile, publications, experiences };

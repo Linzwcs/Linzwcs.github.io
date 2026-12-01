@@ -1,9 +1,7 @@
 ---
 import '@fontsource-variable/inter/wght.css';
 import '@fontsource-variable/inter/wght-italic.css';
-import '@fontsource-variable/source-serif-4/wght.css';
-import '@fontsource/ibm-plex-mono/latin-400.css';
-import '@fontsource/ibm-plex-mono/latin-600.css';
+import '@fontsource-variable/pixelify-sans/wght.css';
 import '../styles/global.css';
 
 interface Props {
@@ -30,7 +28,7 @@ const canonicalURL = Astro.site
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="description" content={description} />
         <meta name="author" content={author} />
-        <meta name="theme-color" content="#faf9f6" />
+        <meta name="theme-color" content="#e9eef0" />
         <meta name="generator" content={Astro.generator} />
 
         <link rel="icon" type="image/jpeg" href="/favicon.jpg" />
@@ -47,7 +45,7 @@ const canonicalURL = Astro.site
     <body>
         <a
             href="#main-content"
-            class="fixed left-4 top-4 z-[100] -translate-y-24 rounded-sm bg-ink px-4 py-2 text-sm font-medium text-paper transition-transform focus:translate-y-0"
+            class="fixed left-4 top-4 z-[100] -translate-y-24 bg-ink px-4 py-2 text-sm font-medium text-paper no-underline focus:translate-y-0"
         >
             Skip to content
         </a>
